@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>69 CLUB | Earn Daily</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+
+        :root {
+            --primary: #ff5722; /* RozDhan Orange */
+            --bg-gray: #f8f9fa;
+            --text-dark: #212121;
+            --text-light: #757575;
+            --success: #4caf50;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; font-family: 'Roboto', sans-serif; }
+        body { margin: 0; background: var(--bg-gray); color: var(--text-dark); height: 100vh; overflow: hidden; }
+        .hidden { display: none !important; }
+
+        /* --- 🌀 ROZD HAN STYLE ANIMATIONS --- */
+        @keyframes pageUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes errorShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 60% { transform: translateX(10px); } }
+
+        /* --- 📄 CLEAN LOGIN PAGE --- */
+        #auth-view {
+            height: 100vh; background: #fff; display: flex; flex-direction: column;
+            padding: 50px 30px; animation: pageUp 0.5s ease-out;
+        }
+        .app-icon { 
+            width: 80px; height: 80px; background: var(--primary); border-radius: 22px; 
+            margin: 0 auto 30px; display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 36px; font-weight: 900; box-shadow: 0 10px 20px rgba(255,87,34,0.3);
+        }
+        .welcome-text { text-align: center; margin-bottom: 40px; }
+        .welcome-text h1 { font-size: 28px; margin: 0; font-weight: 700; color: #000; }
+        .welcome-text p { color: var(--text-light); font-size: 14px; margin-top: 8px; }
+
+        .input-box { margin-bottom: 20px; }
+        .input-box label { display: block; font-size: 12px; font-weight: 700; color: var(--text-light); margin-bottom: 8px; text-transform: uppercase; }
+        input {
+            width: 100%; padding: 18px; border: 1.5px solid #eee; border-radius: 12px;
+            font-size: 16px; background: #fafafa; transition: 0.3s;
+        }
+        input:focus { border-color: var(--primary); background: #fff; }
+
+        .btn-login {
+            width: 100%; padding: 18px; background: var(--primary); color: #fff;
+            border: none; border-radius: 12px; font-size: 16px; font-weight: 700;
+            box-shadow: 0 5px 15px rgba(255,87,34,0.3); cursor: pointer;
+        }
+
+        /* --- 📱 MAIN APP SHELL --- */
+        .app-shell { height: 100vh; display: flex; flex-direction: column; }
+        .main-scroller { flex: 1; overflow-y: auto; padding-bottom: 90px; }
+
+        /* WALLET AREA */
+        .wallet-top { background: #fff; padding: 40px 20px; text-align: center; border-bottom: 1px solid #eee; }
+        .bal-sub { font-size: 12px; color: var(--text-light); font-weight: 500; letter-spacing: 1px; }
+        .bal-main { font-size: 50px; font-weight: 900; color: #000; margin: 10px 0; }
+
+        /* ROZ DHAN GRID BUTTONS */
+        .grid-nav { display: flex; gap: 12px; padding: 0 20px; margin-top: -30px; }
+        .grid-card {
+            flex: 1; background: #fff; padding: 20px 10px; border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05); border: none; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
+        }
+        
+        /* PURE CSS ICONS */
+        .icon-circle { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .ic-orange { background: #fff3e0; border: 2px solid var(--primary); }
+        .ic-green { background: #e8f5e9; border: 2px solid var(--success); }
+        .ic-blue { background: #e3f2fd; border: 2px solid #2196f3; }
+
+        .inner-shape { width: 15px; height: 15px; border: 2px solid currentColor; border-radius: 3px; }
+
+        .grid-card span { font-size: 12px; font-weight: 700; color: #333; }
+
+        /* MISSION LIST */
+        .mission-section { padding: 35px 20px 15px; font-weight: 700; color: #000; font-size: 17px; }
+        .task-item {
+            background: #fff; margin: 0 20px 12px; padding: 20px; border-radius: 18px;
+            display: flex; align-items: center; border: 1px solid #eee;
+            animation: pageUp 0.4s ease forwards;
+        }
+        .task-data { flex: 1; }
+        .task-data b { font-size: 15px; color: #000; display: block; }
+        .task-data span { font-size: 13px; color: var(--success); font-weight: 700; }
+        .btn-go { background: #111; color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-size: 12px; font-weight: 700; }
+
+        /* --- ⚓ ROZ DHAN NAVIGATION --- */
+        .bottom-bar {
+            position: fixed; bottom: 0; width: 100%; background: #fff;
+            display: flex; justify-content: space-around; padding: 12px 10px 28px;
+            border-top: 1px solid #eee; z-index: 100;
+        }
+        .nav-tab { text-align: center; color: #bbb; cursor: pointer; flex: 1; }
+        .nav-tab.active { color: var(--primary); }
+        .tab-icon { width: 22px; height: 22px; border: 2.5px solid currentColor; border-radius: 6px; margin: 0 auto 5px; }
+        .nav-tab.active .tab-icon { background: var(--primary); border-color: var(--primary); }
+        .nav-tab b { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* --- 📢 MODAL NOTICE --- */
+        #modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 2000; padding: 30px; backdrop-filter: blur(4px); }
+        .modal-card { background: #fff; padding: 40px 25px; border-radius: 25px; text-align: center; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .modal-card h2 { color: var(--primary); margin: 0 0 15px 0; }
+        .modal-card p { font-size: 14px; color: var(--text-light); line-height: 1.6; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+
+    <div id="auth-view">
+        <div class="app-icon">69</div>
+        <div class="welcome-text">
+            <h1>Create Account</h1>
+            <p>Join the 69 Club and start earning today.</p>
+        </div>
+
+        <div class="input-box">
+            <label>Full Name</label>
+            <input type="text" id="reg-name" placeholder="Enter your name">
+        </div>
+
+        <div class="input-box">
+            <label>Mobile Number</label>
+            <input type="tel" id="reg-phone" placeholder="10 Digit Number" maxlength="10">
+        </div>
+
+        <button class="btn-login" onclick="startApp()">Claim ₹120 Bonus</button>
+    </div>
+
+    <div id="app-view" class="hidden app-shell">
+        <div class="main-scroller">
+            
+            <div id="tab-home">
+                <div class="wallet-top">
+                    <div class="bal-sub">WITHDRAWABLE BALANCE</div>
+                    <div class="bal-main">₹<span id="bal-amt">0</span></div>
+                    <div style="font-size:12px; color:var(--success); font-weight:700;">● System Secure</div>
+                </div>
+
+                <div class="grid-nav">
+                    <button class="grid-card" onclick="checkLimit()">
+                        <div class="icon-circle ic-orange" style="color:var(--primary);"><div class="inner-shape"></div></div>
+                        <span>Withdraw</span>
+                    </button>
+                    <button class="grid-card" onclick="changeTab('refer')">
+                        <div class="icon-circle ic-green" style="color:var(--success);"><div class="inner-shape" style="border-radius:50%;"></div></div>
+                        <span>Refer</span>
+                    </button>
+                    <button class="grid-card" onclick="changeTab('me')">
+                        <div class="icon-circle ic-blue" style="color:#2196f3;"><div class="inner-shape" style="border-bottom:none; height:10px; margin-top:5px;"></div></div>
+                        <span>Account</span>
+                    </button>
+                </div>
+
+                <div class="mission-section">Mission Center</div>
+                <div id="mission-list"></div>
+            </div>
+
+            <div id="tab-refer" class="hidden" style="padding:20px;">
+                <div class="wallet-top" style="border:1px solid #eee; border-radius:24px;">
+                    <div class="app-icon" style="margin-bottom:20px;">69</div>
+                    <h3>Invite & Earn</h3>
+                    <p style="font-size:13px; color:var(--text-light); padding:0 20px;">To release your pending payments, invite 8 new partners to join our club.</p>
+                    <div id="ref-link" style="background:var(--bg-gray); padding:18px; border-radius:14px; border:1.5px dashed var(--primary); color:var(--primary); font-weight:700; margin:25px 0;">69clubb.edgeone.app</div>
+                    <button class="btn-login" onclick="copyRef()">Copy Invite Link</button>
+                </div>
+            </div>
+
+            <div id="tab-me" class="hidden" style="padding:20px;">
+                <div class="task-item" style="display:block; text-align:center; padding:40px 20px;">
+                    <div class="app-icon" style="background:#eee; color:#999; box-shadow:none;">69</div>
+                    <h2 id="user-title" style="margin:0;">USER</h2>
+                    <p style="font-size:12px; color:var(--text-light); margin-bottom:30px;">Premium Membership: Active</p>
+                    <div style="display:flex; justify-content:space-between; font-size:14px; margin-bottom:10px;"><span>Missions Done</span><span id="stat-m" style="color:var(--primary); font-weight:700;">0/8</span></div>
+                    <div style="display:flex; justify-content:space-between; font-size:14px;"><span>Withdrawal Status</span><span style="color:orange; font-weight:700;">Locked</span></div>
+                </div>
+                <button class="btn-login" style="background:#f5f5f5; color:#d32f2f; box-shadow:none; margin-top:20px;" onclick="location.reload()">Log Out</button>
+            </div>
+
+        </div>
+
+        <nav class="bottom-bar">
+            <div class="nav-tab active" id="btn-home" onclick="changeTab('home')"><div class="tab-icon"></div><b>Earn</b></div>
+            <div class="nav-tab" id="btn-refer" onclick="changeTab('refer')"><div class="tab-icon"></div><b>Invite</b></div>
+            <div class="nav-tab" id="btn-me" onclick="changeTab('me')"><div class="tab-icon"></div><b>Profile</b></div>
+        </nav>
+    </div>
+
+    <div id="modal-overlay" class="hidden">
+        <div class="modal-card">
+            <h2 id="m-head">Notice</h2>
+            <p id="m-body"></p>
+            <button class="btn-login" onclick="closeM()">Understood</button>
+        </div>
+    </div>
+
+    <script>
+        let wallet = 0;
+        let count = 0;
+        const links = ["https://t.me/+oU-QbbREjx81NzE1", "https://t.me/+PKqs7oM1XA05M2Vl", "https://t.me/+LvC13_MZ8tdiNTFl", "https://t.me/+r72-luRvSXUyOTA9", "https://t.me/+0kOI-4T16pRkNDM1", https://t.me/+OTUi0sTq9iE1N2Q9"", "https://t.me/addlist/arDUJy-LVjM5ZjJl", "https://t.me/+oU-QbbREjx81NzE1"];
+
+        function startApp() {
+            const n = document.getElementById('reg-name');
+            const p = document.getElementById('reg-phone');
+
+            if(n.value.length < 3) return showM("Name Required", "Kripya apna pura naam likhein.");
+            if(p.value.length < 10 || isNaN(p.value)) {
+                p.style.animation = "errorShake 0.3s";
+                showM("Invalid Number", "Kripya 10-digit ka sahi mobile number hi dalein.");
+                setTimeout(() => p.style.animation = "", 500);
+                return;
+            }
+
+            wallet = Math.floor(Math.random() * 101) + 120;
+            document.getElementById('bal-amt').innerText = wallet;
+            document.getElementById('user-title').innerText = n.value.toUpperCase();
+            
+            document.getElementById('auth-view').classList.add('hidden');
+            document.getElementById('app-view').classList.remove('hidden');
+            loadMissions();
+        }
+
+        function loadMissions() {
+            const container = document.getElementById('mission-list');
+            links.forEach((l, i) => {
+                const d = document.createElement('div');
+                d.className = 'task-item';
+                d.style.animationDelay = `${i * 0.1}s`;
+                d.innerHTML = `<div class="task-data"><b>Daily Reward Node #${i+1}</b><span>Reward: +₹50.00</span></div><button class="btn-go" id="mb-${i}" onclick="doM('${l}', ${i})">JOIN</button>`;
+                container.appendChild(d);
+            });
+        }
+
+        function doM(u, i) {
+            window.open(u, '_blank');
+            const b = document.getElementById(`mb-${i}`);
+            b.innerText = "..."; b.disabled = true;
+            setTimeout(() => {
+                b.innerText = "Done"; b.style.background = "#eee"; b.style.color = "#aaa";
+                wallet += 50; count++;
+                document.getElementById('bal-amt').innerText = wallet;
+                document.getElementById('stat-m').innerText = `${count}/8`;
+            }, 3000);
+        }
+
+        function changeTab(t) {
+            document.getElementById('tab-home').classList.add('hidden');
+            document.getElementById('tab-refer').classList.add('hidden');
+            document.getElementById('tab-me').classList.add('hidden');
+            document.getElementById('tab-' + t).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+            document.getElementById('btn-' + t).classList.add('active');
+        }
+
+        function checkLimit() {
+            if(count < 8) {
+                showM("Missions Pending", "Withdrawal ke liye sabhi 8 missions pura karna zaruri hai.");
+            } else {
+                changeTab('refer');
+                showM("Unlock Success", "Missions pure hue! Ab ₹" + wallet + " nikalne ke liye apne 8 doston ko invite karein.");
+            }
+        }
+
+        function copyRef() {
+            const el = document.createElement('textarea'); el.value = "69clubb.edgeone.app";
+            document.body.appendChild(el); el.select(); document.execCommand('copy'); document.body.removeChild(el);
+            alert("Invite Link Copied!");
+        }
+
+        function showM(t, b) {
+            document.getElementById('m-head').innerText = t;
+            document.getElementById('m-body').innerText = b;
+            document.getElementById('modal-overlay').classList.remove('hidden');
+        }
+        function closeM() { document.getElementById('modal-overlay').classList.add('hidden'); }
+    </script>
+</body>
+</html>
+
